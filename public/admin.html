@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - CertVerify</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="/admin.html">CertVerify</a>
+    <div><span id="who"></span><button class="link" onclick="logout()">Log out</button></div>
+  </header>
+
+  <main class="wide">
+    <h1>College admin</h1>
+    <p id="message" class="message"></p>
+
+    <section id="pendingSection" hidden>
+      <h2>Companies waiting for approval</h2>
+      <table>
+        <thead><tr><th>Company</th><th>Email</th><th>Website</th><th></th></tr></thead>
+        <tbody id="pendingBody"></tbody>
+      </table>
+    </section>
+
+    <h2>Issue a certificate</h2>
+    <form id="issueForm" class="formgrid">
+      <label class="full">Certificate heading
+        <input id="title" value="Certificate of Completion" maxlength="60" required>
+      </label>
+      <label>Enrollment number <input id="enrollmentNo" required></label>
+      <label>Student name <input id="name" required></label>
+      <label>Department <input id="department"></label>
+      <label>Course <input id="course" required></label>
+      <label>Grade <input id="grade" required></label>
+      <label>Issue date <input id="issueDate" type="date" required></label>
+      <button class="btn" type="submit">Issue certificate</button>
+    </form>
+    <p class="note">A new student automatically gets a login. Their enrollment number (in capital letters) is their first password.</p>
+
+    <section id="previewSection" hidden>
+      <h2 id="previewTitle">Generated certificate</h2>
+      <iframe id="preview" class="preview" title="Certificate preview"></iframe>
+      <p><button class="btn" onclick="downloadPreview()">Download PDF</button></p>
+    </section>
+
+    <h2>All certificates</h2>
+    <table id="certTable" hidden>
+      <thead>
+        <tr><th>ID</th><th>Student</th><th>Certificate</th><th>Issued</th><th>Status</th><th></th></tr>
+      </thead>
+      <tbody id="certBody"></tbody>
+    </table>
+    <p id="empty" hidden>No certificates yet. Issue one using the form above.</p>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

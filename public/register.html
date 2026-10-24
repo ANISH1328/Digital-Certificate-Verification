@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employer sign-up - CertVerify</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="bar"><a class="brand" href="/login.html">CertVerify</a></header>
+
+  <main class="narrow">
+    <h1>Employer sign-up</h1>
+    <p class="note">The college reviews each company before it can verify certificates.</p>
+    <form id="registerForm" class="stack">
+      <label>Company name <input id="companyName" required></label>
+      <label>Work email <input id="email" type="email" required></label>
+      <label>Company website <input id="website" placeholder="https://"></label>
+      <label>Password (6 characters or more) <input id="password" type="password" minlength="6" required></label>
+      <button class="btn" type="submit">Send sign-up request</button>
+    </form>
+    <p id="message" class="message"></p>
+    <p class="note">Already approved? <a href="/login.html">Log in</a></p>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/register.js"></script>
+</body>
+</html>

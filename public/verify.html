@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Verify</title>
+  <script>
+    const id = new URLSearchParams(location.search).get("id") || "";
+    location.replace("/employer.html?id=" + encodeURIComponent(id));
+  </script>
+</head>
+<body></body>
+</html>

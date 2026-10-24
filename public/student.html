@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My certificates - CertVerify</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="/student.html">CertVerify</a>
+    <div><span id="who"></span><button class="link" onclick="logout()">Log out</button></div>
+  </header>
+
+  <main>
+    <h1>My certificates</h1>
+    <p id="message" class="message"></p>
+
+    <table id="certTable" hidden>
+      <thead>
+                <tr><th>Certificate ID</th><th>Certificate</th><th>Course</th><th>Grade</th><th>Issued</th><th>Status</th><th></th></tr>
+      </thead>
+      <tbody id="certBody"></tbody>
+    </table>
+
+    <p id="empty" hidden>No certificates yet. When the college issues one, it will appear here.</p>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/student.js"></script>
+</body>
+</html>
