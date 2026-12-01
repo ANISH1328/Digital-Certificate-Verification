@@ -6,7 +6,7 @@ const COLLEGE_NAME = process.env.COLLEGE_NAME || "Your College Name";
 
 async function sendCertificatePdf(req, res, cert) {
   // The QR code opens this page, which verifies the certificate
-  const verifyUrl = `${req.protocol}://${req.get("host")}/verify.html?id=${cert.certId}`;
+  const verifyUrl = `${req.protocol}://${req.get("host")}/verify.html?certId=${cert.certId}`;
   const qr = await QRCode.toBuffer(verifyUrl, { width: 200, margin: 1 });
 
   res.setHeader("Content-Type", "application/pdf");

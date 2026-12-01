@@ -2,11 +2,66 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Verify</title>
-  <script>
-    const id = new URLSearchParams(location.search).get("id") || "";
-    location.replace("/employer.html?id=" + encodeURIComponent(id));
-  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify Certificate</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; padding: 0 16px; }
+    input { padding: 8px 12px; font-size: 16px; width: 240px; }
+    button { padding: 8px 16px; font-size: 16px; cursor: pointer; }
+    #result { margin-top: 24px; padding: 16px; border-left: 4px solid #0e5a57; background: #f2f6f5; }
+  </style>
 </head>
-<body></body>
+<body>
+  <h2>Verify a certificate</h2>
+
+  <label for="certId">Certificate ID</label><br><br>
+  <input id="certId" type="text" placeholder="CERT-2026-0001">
+  <button id="verifyBtn" type="button">Verify</button>
+
+  <div id="result" style="display:none;"></div>
+
+  <script>
+    const input = document.getElementById("certId");
+    const btn = document.getElementById("verifyBtn");
+    const box = document.getElementById("result");
+
+    async function checkCert(idOverride) {
+      const certId = (idOverride ?? input.value).trim().toUpperCase();
+      if (!certId) return;
+
+      input.value = certId;
+      box.style.display = "block";
+      box.innerHTML = "<p>Checking...</p>";
+
+      const res = await fetch("/api/public/verify/" + encodeURIComponent(certId));
+      const data = await res.json();
+
+      if (data.status === "valid" && data.certificate) {
+        const c = data.certificate;
+        box.innerHTML = `
+          <h3>Valid</h3>
+          <p>${data.message}</p>
+          <p><b>Certificate:</b> ${c.title}</p>
+          <p><b>Student:</b> ${c.studentName}</p>
+          <p><b>Course:</b> ${c.course}</p>
+          <p><b>Grade:</b> ${c.grade}</p>
+          <p><b>Issued on:</b> ${c.issueDate}</p>
+        `;
+      } else {
+        box.innerHTML = `<h3>${(data.status || "Error").toUpperCase()}</h3><p>${data.message || ""}</p>`;
+      }
+    }
+
+    btn.addEventListener("click", () => checkCert());
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") checkCert();
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(location.search);
+      const certId = params.get("certId") || params.get("id");
+      if (certId) checkCert(certId);
+    });
+  </script>
+</body>
 </html>

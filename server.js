@@ -12,6 +12,7 @@ app.use(express.static("public"));
 
 app.get("/api/health", (req, res) => res.json({ ok: true }));
 app.use("/api/auth", require("./routes/auth")); // NEW
+app.use("/api/public", require("./routes/public"));
    app.use("/api/admin", require("./routes/admin"));
    app.use("/api/employer", require("./routes/employer"));
    app.use("/api/student", require("./routes/student"));
